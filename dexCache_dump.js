@@ -1,12 +1,13 @@
+const libc = Process.getModuleByName('libc.so');
 
 function get_self_process_name() {
-    var openPtr = Module.getExportByName('libc.so', 'open');
+    var openPtr = libc.getExportByName('open');
     var open = new NativeFunction(openPtr, 'int', ['pointer', 'int']);
 
-    var readPtr = Module.getExportByName("libc.so", "read");
+    var readPtr = libc.getExportByName('read');
     var read = new NativeFunction(readPtr, "int", ["int", "pointer", "int"]);
 
-    var closePtr = Module.getExportByName('libc.so', 'close');
+    var closePtr = libc.getExportByName('close');
     var close = new NativeFunction(closePtr, 'int', ['int']);
 
     var path = Memory.allocUtf8String("/proc/self/cmdline");
@@ -25,13 +26,13 @@ function get_self_process_name() {
 
 
 function mkdir(path) {
-    var mkdirPtr = Module.getExportByName('libc.so', 'mkdir');
+    var mkdirPtr = libc.getExportByName('mkdir');
     var mkdir = new NativeFunction(mkdirPtr, 'int', ['pointer', 'int']);
 
-    var opendirPtr = Module.getExportByName('libc.so', 'opendir');
+    var opendirPtr = libc.getExportByName('opendir');
     var opendir = new NativeFunction(opendirPtr, 'pointer', ['pointer']);
 
-    var closedirPtr = Module.getExportByName('libc.so', 'closedir');
+    var closedirPtr = libc.getExportByName('closedir');
     var closedir = new NativeFunction(closedirPtr, 'int', ['pointer']);
 
     var cPath = Memory.allocUtf8String(path);
@@ -45,7 +46,7 @@ function mkdir(path) {
 }
 
 function chmod(path) {
-    var chmodPtr = Module.getExportByName('libc.so', 'chmod');
+    var chmodPtr = libc.getExportByName('chmod');
     var chmod = new NativeFunction(chmodPtr, 'int', ['pointer', 'int']);
     var cPath = Memory.allocUtf8String(path);
     chmod(cPath, 755);
